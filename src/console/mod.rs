@@ -93,6 +93,25 @@ pub fn render_partial<T: Serialize>(template: &str, data: &T) -> String {
         .unwrap_or_else(|e| format!("<pre>template error: {e}</pre>"))
 }
 
+/// Whether the browser console is mounted. Defaults to on; set
+/// `CONSOLE_ENABLED=false` for an API-only process (no templates, no
+/// `GET /`, no console cookie auth).
+pub fn enabled() -> bool {
+    std::env::var("CONSOLE_ENABLED")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(true)
+}
+
+/// Mount the console router unless `CONSOLE_ENABLED=false`.
+pub fn mount(router: Router<AppState>) -> Router<AppState> {
+    if enabled() {
+        router.merge(console_router())
+    } else {
+        router
+    }
+}
+
 pub fn console_router() -> Router<AppState> {
     use axum::routing::{get, post};
 

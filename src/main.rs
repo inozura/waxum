@@ -464,9 +464,7 @@ async fn async_main(worker_threads: usize, blocking_threads: usize) -> Result<()
         .url("/api-docs/openapi.json", openapi)
         .into();
 
-    let mut app = create_router()
-        .merge(swagger_router)
-        .merge(console::console_router())
+    let mut app = console::mount(create_router().merge(swagger_router))
         .layer(axum::middleware::from_fn_with_state(
             state.clone(),
             middleware::jwt::jwt_auth_middleware,

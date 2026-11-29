@@ -179,7 +179,7 @@ pub async fn jwt_auth_middleware(
         return next.run(request).await;
     }
 
-    if crate::console::is_console_path(path) {
+    if crate::console::enabled() && crate::console::is_console_path(path) {
         return next.run(request).await;
     }
 
