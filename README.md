@@ -160,6 +160,9 @@ on the fleet overview. Click any session for the per-session playground
 covering 60+ REST endpoints — send messages, drive calls, manage groups,
 inspect webhooks, all without leaving the tab.
 
+Set `CONSOLE_ENABLED=false` to skip mounting the console entirely; the
+process then serves the JSON API only.
+
 <p align="center">
   <img src="docs/screenshots/dashboard.png" alt="Waxum Console — fleet overview" width="820" />
 </p>

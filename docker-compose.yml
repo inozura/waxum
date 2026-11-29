@@ -24,6 +24,9 @@ services:
     environment:
       WHATSAPP_STORAGE_PATH: /app/whatsapp_sessions
       NATS_URL: ${NATS_URL:-nats://nats:4222}
+      # Browser console at GET /. Set CONSOLE_ENABLED=false in .env for an
+      # API-only container; this line just gives unset deployments a value.
+      CONSOLE_ENABLED: ${CONSOLE_ENABLED:-true}
     volumes:
       - whatsapp_sessions:/app/whatsapp_sessions
     ports:

@@ -4,6 +4,12 @@ All notable changes to **waxum** will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- `CONSOLE_ENABLED` — set to `false` to run API-only. The browser console
+  is not mounted, its paths lose their auth bypass, and `GET /` returns
+  the normal bearer-token response instead of the dashboard.
+
 ### Fixed
 
 - Link preview metadata containing a literal ampersand followed by Unicode
